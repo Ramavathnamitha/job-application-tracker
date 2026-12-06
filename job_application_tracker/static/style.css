@@ -1,0 +1,21 @@
+:root { --ink: #1f2937; --muted: #64748b; --brand: #4f46e5; }
+body { background: #f5f7fb; color: var(--ink); min-height: 100vh; }
+.app-nav { background: linear-gradient(100deg, #312e81, #4f46e5); }
+.navbar-brand { letter-spacing: .3px; }
+.page-title { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 750; letter-spacing: -.7px; }
+.eyebrow { color: var(--brand); font-size: .72rem; font-weight: 800; letter-spacing: 1.5px; }
+.stat-card { height: 100%; background: white; border: 1px solid #e8eaf2; border-radius: 14px; padding: 16px; box-shadow: 0 4px 14px rgba(15,23,42,.035); }
+.stat-card span { display: block; color: var(--muted); font-size: .78rem; min-height: 1.2rem; }
+.stat-card strong { display: block; margin-top: 7px; font-size: 1.65rem; }
+.card { border-radius: 16px; }
+.form-control, .form-select { min-height: 43px; border-color: #dce1eb; }
+.form-control:focus, .form-select:focus { border-color: #818cf8; box-shadow: 0 0 0 .2rem rgba(79,70,229,.12); }
+.btn-primary { background: var(--brand); border-color: var(--brand); }
+.btn-primary:hover { background: #3730a3; border-color: #3730a3; }
+.status-pill { display: inline-block; padding: 5px 10px; border-radius: 20px; background: #eef2ff; color: #4338ca; font-size: .78rem; font-weight: 650; white-space: nowrap; }
+.notes-row td { padding-top: 0; font-size: .88rem; }
+.empty-state { text-align: center; padding: 55px 15px; }
+.form-wrap { max-width: 850px; margin: 0 auto; }
+.table thead th { color: #64748b; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .4px; white-space: nowrap; }
+.table td { padding-top: 14px; padding-bottom: 14px; }
+@media (max-width: 575px) { .stat-card { padding: 12px; } .stat-card strong { font-size: 1.35rem; } }

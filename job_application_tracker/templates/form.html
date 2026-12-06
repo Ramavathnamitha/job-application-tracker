@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if job else 'Add' }} Application | CareerTrack{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <a class="text-decoration-none small" href="{{ url_for('index') }}">← Back to dashboard</a>
+  <h1 class="page-title mt-3">{{ 'Edit application' if job else 'Add a job application' }}</h1>
+  <p class="text-secondary mb-4">Enter the details below. Company and role are required.</p>
+  <div class="card border-0 shadow-sm"><div class="card-body p-4">
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Company name *</label>
+          <input class="form-control" name="company" required maxlength="120" value="{{ job.company if job else '' }}" placeholder="e.g. Infosys">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Job role *</label>
+          <input class="form-control" name="role" required maxlength="120" value="{{ job.role if job else '' }}" placeholder="e.g. Software Engineer">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Job posting link</label>
+          <input class="form-control" type="url" name="job_link" value="{{ job.job_link if job else '' }}" placeholder="https://...">
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Location</label>
+          <input class="form-control" name="location" value="{{ job.location if job else '' }}" placeholder="e.g. Hyderabad / Remote">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Application status</label>
+          <select class="form-select" name="status">
+            {% for status in statuses %}
+            <option value="{{ status }}" {% if job and job.status == status %}selected{% elif not job and status == 'Wishlist' %}selected{% endif %}>{{ status }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Applied date</label>
+          <input class="form-control" type="date" name="applied_date" value="{{ job.applied_date.isoformat() if job and job.applied_date else '' }}">
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">Deadline</label>
+          <input class="form-control" type="date" name="deadline" value="{{ job.deadline.isoformat() if job and job.deadline else '' }}">
+        </div>
+        <div class="col-12">
+          <label class="form-label">Notes / next steps</label>
+          <textarea class="form-control" name="notes" rows="4" placeholder="Recruiter details, interview date, preparation notes...">{{ job.notes if job else '' }}</textarea>
+        </div>
+        <div class="col-12 d-flex gap-2">
+          <button class="btn btn-primary px-4" type="submit">{{ 'Save changes' if job else 'Save application' }}</button>
+          <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+        </div>
+      </div>
+    </form>
+  </div></div>
+</div>
+{% endblock %}

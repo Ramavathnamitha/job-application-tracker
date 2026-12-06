@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CareerTrack{% endblock %}
+{% block content %}
+<section class="mb-4">
+  <p class="eyebrow mb-1">YOUR CAREER WORKSPACE</p>
+  <h1 class="page-title">Job Application Dashboard</h1>
+  <p class="text-secondary">Keep every opportunity organized and follow your progress.</p>
+</section>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-4 col-lg-2"><div class="stat-card"><span>Total</span><strong>{{ total }}</strong></div></div>
+  {% for status in statuses %}
+  <div class="col-6 col-md-4 col-lg-2"><div class="stat-card"><span>{{ status }}</span><strong>{{ counts[status] }}</strong></div></div>
+  {% endfor %}
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-3 p-md-4">
+    <form class="row g-2 mb-3" method="get" action="{{ url_for('index') }}">
+      <div class="col-md-7">
+        <input class="form-control" name="search" value="{{ search }}" placeholder="Search company, role, or location">
+      </div>
+      <div class="col-md-3">
+        <select class="form-select" name="status">
+          <option value="">All statuses</option>
+          {% for status in statuses %}
+          <option value="{{ status }}" {% if selected_status == status %}selected{% endif %}>{{ status }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit">Filter</button></div>
+    </form>
+
+    {% if applications %}
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead><tr><th>Company / Role</th><th>Location</th><th>Status</th><th>Applied</th><th>Deadline</th><th>Actions</th></tr></thead>
+        <tbody>
+        {% for job in applications %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ job.company }}</div>
+              <div class="small text-secondary">{{ job.role }}</div>
+              {% if job.job_link %}<a class="small" href="{{ job.job_link }}" target="_blank" rel="noopener noreferrer">Job posting ↗</a>{% endif %}
+            </td>
+            <td>{{ job.location or "—" }}</td>
+            <td><span class="status-pill">{{ job.status }}</span></td>
+            <td>{{ job.applied_date.strftime('%d %b %Y') if job.applied_date else "—" }}</td>
+            <td>{{ job.deadline.strftime('%d %b %Y') if job.deadline else "—" }}</td>
+            <td>
+              <div class="d-flex gap-2">
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_application', job_id=job.id) }}">Edit</a>
+                <form method="post" action="{{ url_for('delete_application', job_id=job.id) }}" onsubmit="return confirm('Delete this application?');">
+                  <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% if job.notes %}<tr class="notes-row"><td colspan="6"><span class="text-secondary">Notes:</span> {{ job.notes }}</td></tr>{% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+      <div class="empty-state">
+        <h5>No applications found</h5>
+        <p class="text-secondary mb-3">Add your first job opportunity to start tracking your progress.</p>
+        <a class="btn btn-primary" href="{{ url_for('add_application') }}">Add your first application</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
